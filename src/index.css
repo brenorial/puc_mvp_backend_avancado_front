@@ -1,0 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern E-commerce Design System - Light & Elegant */
+
+@layer base {
+  :root {
+    /* Light, airy backgrounds */
+    --background: 218 50% 98%;
+    --foreground: 222 47% 11%;
+    
+    /* Soft card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    /* Popover styling */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Modern primary - vibrant blue */
+    --primary: 220 98% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 85% 70%;
+    
+    /* Elegant secondary - emerald green */
+    --secondary: 158 64% 52%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Soft muted tones */
+    --muted: 218 27% 94%;
+    --muted-foreground: 222 47% 45%;
+    
+    /* Accent - purple gradient */
+    --accent: 268 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Success - fresh green */
+    --success: 142 85% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning - golden yellow */
+    --warning: 45 95% 55%;
+    --warning-foreground: 45 95% 15%;
+    
+    /* Destructive - soft red */
+    --destructive: 0 85% 65%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders and inputs */
+    --border: 218 27% 88%;
+    --input: 218 27% 92%;
+    --ring: 215 98% 61%;
+    
+    /* Border radius */
+    --radius: 0.75rem;
+    
+    /* Custom gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-hero: linear-gradient(135deg, hsl(220 98% 55%), hsl(158 64% 52%), hsl(268 83% 58%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(218 50% 97%));
+    --gradient-soft: linear-gradient(180deg, hsl(218 50% 98%), hsl(218 27% 95%));
+    --gradient-accent: linear-gradient(135deg, hsl(268 83% 58%), hsl(295 80% 60%));
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(215 98% 61% / 0.08);
+    --shadow-medium: 0 4px 16px -4px hsl(215 98% 61% / 0.12);
+    --shadow-large: 0 8px 32px -8px hsl(215 98% 61% / 0.16);
+    --shadow-glow: 0 0 24px hsl(215 98% 61% / 0.25);
+    
+    /* Animation timing */
+    --animation-fast: 0.15s;
+    --animation-normal: 0.3s;
+    --animation-slow: 0.5s;
+    --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 222 47% 4%;
+    --foreground: 218 50% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 218 50% 98%;
+    --popover: 222 47% 6%;
+    --popover-foreground: 218 50% 98%;
+    --primary: 215 98% 71%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 222 47% 12%;
+    --secondary-foreground: 218 50% 98%;
+    --muted: 222 47% 8%;
+    --muted-foreground: 218 27% 65%;
+    --accent: 222 47% 12%;
+    --accent-foreground: 218 50% 98%;
+    --border: 222 47% 12%;
+    --input: 222 47% 12%;
+    --ring: 215 98% 71%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Modern button variants */
+  .btn-hero {
+    @apply bg-gradient-to-r from-primary to-primary-glow text-primary-foreground px-6 py-3 rounded-xl font-medium 
+           shadow-lg hover:shadow-glow transition-all duration-300 hover:scale-105 transform;
+  }
+  
+  .btn-glass {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20 text-foreground px-6 py-3 rounded-xl
+           hover:bg-white/20 transition-all duration-300;
+  }
+  
+  /* Card styles */
+  .card-elegant {
+    @apply bg-gradient-to-br from-card to-muted/30 backdrop-blur-sm rounded-2xl border border-border/50
+           shadow-soft hover:shadow-medium transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  .card-product {
+    @apply bg-card rounded-2xl border border-border/50 overflow-hidden
+           shadow-soft hover:shadow-large transition-all duration-500 hover:-translate-y-2;
+  }
+  
+  /* Gradient backgrounds */
+  .bg-hero {
+    background: var(--gradient-hero);
+  }
+  
+  .bg-soft {
+    background: var(--gradient-soft);
+  }
+  
+  /* Text styles */
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent;
+  }
+  
+  /* Interactive elements */
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-medium;
+  }
+  
+  .hover-scale {
+    @apply transition-transform duration-300 hover:scale-105;
+  }
+  
+  /* Loading animation */
+  .pulse-soft {
+    animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+@layer utilities {
+  /* Animation keyframes */
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+  
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slide-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(2rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Animation utilities */
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out;
+  }
+  
+  .animate-slide-in-right {
+    animation: slide-in-right 0.5s ease-out;
+  }
+  
+  /* Stagger animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+}
